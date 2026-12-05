@@ -1,5 +1,21 @@
 # Configuration-level verification of the CICY completeness criteria
 
+## Chosen configuration matrices
+
+Each table gives the standard CICY list number, the dimensions of the ambient projective factors, the full matrix used in the paper, and its source. Entries are sorted by CICY number. In the matrix, rows follow the order of the ambient factors and columns correspond to the defining equations. For graph presentations, the table gives the matrix after the graph embedding.
+
+| Table | Entries | Result in the paper |
+| --- | ---: | --- |
+| [1. Direct class](data/chosen_configurations/01_direct_class_4874.csv) | 4,874 | E1–E3 hold. On every smooth member of the chosen configuration, every automorphism extends to the ambient product. |
+| [2. Extended class](data/chosen_configurations/02_extended_class_2635.csv) | 2,635 | E1, E3 and E2χ hold. Every finite free action on a smooth member of the chosen configuration is induced by an ambient action. |
+| [3. Identity chains — free equivariant deformation](data/chosen_configurations/03_identity_chains_equivariant_deformation_3608.csv) | 3,608 | Along any finite chain of configuration identities as in §5.1, a smooth final member and its given free action can deform together to a member of the chosen configuration. |
+| [4. Identity chains — isomorphism](data/chosen_configurations/04_identity_chains_isomorphism_1819.csv) | 1,819 | Along the same chains, every smooth final member is isomorphic to a member of the chosen configuration. The isomorphism carries the given free action and hence its quotient. |
+| [5. All rows big — isomorphism throughout the deformation type](data/chosen_configurations/05_deformation_type_all_rows_big_13.csv) | 13 | Every original row class has positive cube. Every smooth CICY threefold in the same smooth projective deformation type admits the chosen configuration. |
+
+Tables 1 and 2 together list 7,509 distinct CICY numbers. Table 3 is a subset of Table 1, Table 4 of Table 3, and Table 5 of Table 4. In Tables 3 and 4, adjacent configurations in a chain have a common smooth member and compatible divisor markings.
+
+## Verification programs
+
 This folder contains the configuration matrices and the programs needed to
 recompute the four criteria used in the accompanying paper:
 
@@ -14,9 +30,9 @@ accept the previously generated result tables as proof input.  Output is
 written to `reproduction_output/`, which is intentionally absent from the
 distributed archive.
 
-This archive does **not** contain or attempt to reproduce the subsequent
-classification of free actions into 2,625 negative cases and ten `C_3`
-families.  Its scope ends with verification of the completeness criteria.
+These programs verify the completeness criteria. The subsequent classification
+of free actions into 2,625 negative cases and ten `C_3` families is described
+in the paper.
 
 ## 1. Mathematical input
 
