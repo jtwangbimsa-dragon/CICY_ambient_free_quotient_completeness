@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exhaustive integer check of the plane-class lemma in Appendix E.2.
+"""Optional plane-class enumeration for degree-two surface reconstruction.
 
 Python 3, standard library only.  Run this file without arguments.
 Coordinates are (a, c_1, ..., c_7) for a H + sum c_i E_i.
