@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "C": {
+      "B0_2": 40839,
+      "B0_3": 12758,
+      "I_larger_support": 5988,
+      "K2_4": 5598,
+      "K2_5": 23315,
+      "K2_6": 24684,
+      "P1": 26659,
+      "P2": 26938,
+      "Z_larger": 30429,
+      "accepted": 53597,
+      "candidates": 188834,
+      "ineligible": 8885,
+      "nodes": 23228,
+      "outside_max": 28,
+      "outside_min": 3,
+      "rejected": 135237
+    },
+    "F": {
+      "B0_2": 548,
+      "B0_3": 189,
+      "I_larger_support": 78,
+      "K2_4": 82,
+      "K2_5": 312,
+      "K2_6": 343,
+      "P1": 353,
+      "P2": 384,
+      "Z_larger": 439,
+      "accepted": 737,
+      "candidates": 2653,
+      "ineligible": 569,
+      "nodes": 431,
+      "outside_max": 20,
+      "outside_min": 6,
+      "rejected": 1916
+    }
+  },
+  "finite": {
+    "c2_entries_checked": 226053,
+    "candidate_cubes_checked": 214313,
+    "cubic_entries_checked": 4007723,
+    "cubic_family_comparisons": 26941
+  },
+  "types": {
+    "C": {
+      "i": 2142,
+      "ii": 3456,
+      "iv": 5397,
+      "v": 3549,
+      "vi": 12758,
+      "vii": 7194,
+      "viii": 7175,
+      "x": 5938,
+      "xi": 5988
+    },
+    "F": {
+      "i": 32,
+      "ii": 50,
+      "iv": 65,
+      "v": 47,
+      "vi": 189,
+      "vii": 102,
+      "viii": 98,
+      "x": 76,
+      "xi": 78
+    }
+  }
+}

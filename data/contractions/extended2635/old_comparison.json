@@ -1,0 +1,20 @@
+{
+ "chosen": {
+  "vertices": 23228,
+  "roots": 2635,
+  "tested": 188834,
+  "other_rows": 8885,
+  "degeneracies": 188834,
+  "edges": 53597,
+  "chains": 781624
+ },
+ "pregraph": {
+  "vertices": 431,
+  "roots": 71,
+  "tested": 2653,
+  "other_rows": 569,
+  "degeneracies": 2653,
+  "edges": 737,
+  "chains": 1365
+ }
+}
