@@ -18,14 +18,16 @@ Tables 1 and 2 together list 7,509 distinct CICY numbers. Table 3 is a subset of
 
 | Paper result | Program |
 | --- | --- |
+| The bound on surface Picard numbers for the 4,874 direct-class entries in §5.1.2 | [Triple intersections and row supports](code/configuration_changes/verify_surface_rank.py) · [Data and proof of the test](data/surface_rank) |
 | The 13 all-big matrix types in §5.1.3 and Appendix C.8, with their triple intersections | [All-big degree patterns](code/configuration_changes/verify_big_degree_patterns.py) |
 | The 57 additional direct-class entries in §5.1.3, giving 3,551 + 57 = 3,608 | [Row-budget calculation](code/configuration_changes/verify_row_budget.py) |
 | Product hypersurfaces of degrees two and four in §5.2.3 and Appendix D.4 | [Cubic tests and the example 7233](code/contractions/README.md#the-degree-two-and-degree-four-identities) · [Certificates](data/contractions/identity_products.json) |
 | The contraction types, independent certificate checks and 2,635 construction chains in §5.2.2 and Appendix D | [Contraction programs and instructions](code/contractions/README.md) · [Inputs, certificates and numbered paths](data/contractions/inputs_and_certificates.zip) |
 
-The first three programs use the Python standard library. With Python 3.10 or later, run them from the repository root.
+The first four programs use the Python standard library. With Python 3.10 or later, run them from the repository root.
 
 ```bash
+python3 code/configuration_changes/verify_surface_rank.py
 python3 code/configuration_changes/verify_big_degree_patterns.py
 python3 code/configuration_changes/verify_row_budget.py data/cicy_criteria_input_7820.jsonl
 python3 code/contractions/identity_products.py
