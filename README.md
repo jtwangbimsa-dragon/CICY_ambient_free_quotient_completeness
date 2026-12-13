@@ -8,11 +8,12 @@ Each table gives the standard CICY list number, the dimensions of the ambient pr
 | --- | ---: | --- |
 | [1. Direct class](data/chosen_configurations/01_direct_class_4874.csv) | 4,874 | E1–E3 hold. On every smooth member of the chosen configuration, every automorphism extends to the ambient product. |
 | [2. Extended class](data/chosen_configurations/02_extended_class_2635.csv) | 2,635 | E1, E3 and E2χ hold. Every finite free action on a smooth member of the chosen configuration is induced by an ambient action. |
-| [3. Identity chains — free equivariant deformation](data/chosen_configurations/03_identity_chains_equivariant_deformation_3608.csv) | 3,608 | Along any finite chain of configuration identities as in §5.1, a smooth final member and its given free action can deform together to a member of the chosen configuration. |
-| [4. Identity chains — isomorphism](data/chosen_configurations/04_identity_chains_isomorphism_1819.csv) | 1,819 | Along the same chains, every smooth final member is isomorphic to a member of the chosen configuration. The isomorphism carries the given free action and hence its quotient. |
+| [3. Identity chains — free equivariant deformation](data/chosen_configurations/03_identity_chains_equivariant_deformation_3608.csv) | 3,608 | Along any finite chain of configuration identities as in §5.1.3, a smooth final member and its given free action can deform together to a member of the chosen configuration. |
+| [4. Identity chains — isomorphism](data/chosen_configurations/04_identity_chains_isomorphism_3548.csv) | 3,548 | Along the same chains, every smooth final member is isomorphic to a member of the chosen configuration. The isomorphism carries the given free action and hence its quotient. |
 | [5. All rows big — isomorphism throughout the deformation type](data/chosen_configurations/05_deformation_type_all_rows_big_13.csv) | 13 | Every original row class has positive cube. Every smooth CICY threefold in the same smooth projective deformation type admits the chosen configuration. |
+| [6. Mixed chains — isomorphism](data/chosen_configurations/06_mixed_chains_isomorphism_4613.csv) | 4,613 | For the mixed sequences in §5.1.2, every smooth final member is isomorphic to a member of the chosen configuration. |
 
-Tables 1 and 2 together list 7,509 distinct CICY numbers. Table 3 is a subset of Table 1, Table 4 of Table 3, and Table 5 of Table 4. In Tables 3 and 4, adjacent configurations in a chain have a common smooth member and compatible divisor markings.
+Tables 1 and 2 together list 7,509 distinct CICY numbers. In Tables 3 and 4, adjacent configurations have a common smooth member and compatible divisor markings. By the corollary in Appendix C.5, Tables 4 and 6 are obtained from Tables 3 and 1, respectively, by excluding matrices with two ℙ¹ rows that agree in every column. Table 4 is the intersection of Tables 3 and 6 and contains Table 5.
 
 ## Calculations for configuration changes
 
