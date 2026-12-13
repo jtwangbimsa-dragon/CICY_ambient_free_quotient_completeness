@@ -18,10 +18,10 @@ Tables 1 and 2 together list 7,509 distinct CICY numbers. Table 3 is a subset of
 
 | Paper result | Program |
 | --- | --- |
-| The 13 all-big matrix types in §5.1.3 and Appendix D, with their triple intersections | [All-big degree patterns](code/configuration_changes/verify_big_degree_patterns.py) |
+| The 13 all-big matrix types in §5.1.3 and Appendix C.8, with their triple intersections | [All-big degree patterns](code/configuration_changes/verify_big_degree_patterns.py) |
 | The 57 additional direct-class entries in §5.1.3, giving 3,551 + 57 = 3,608 | [Row-budget calculation](code/configuration_changes/verify_row_budget.py) |
-| The root-lattice calculation for the degree-two del Pezzo identity in Appendix B | [Degree-two identity](code/configuration_changes/verify_degree_two_identity.py) |
-| The contraction types, independent certificate checks and 2,635 construction chains in §5.2.2 and Appendix E | [Contraction programs and instructions](code/contractions/README.md) · [Inputs, certificates and numbered paths](data/contractions/inputs_and_certificates.zip) |
+| The root-lattice calculation for the degree-two del Pezzo identity in Appendix E.2 | [Degree-two identity](code/configuration_changes/verify_degree_two_identity.py) |
+| The contraction types, independent certificate checks and 2,635 construction chains in §5.2.2 and Appendix D | [Contraction programs and instructions](code/contractions/README.md) · [Inputs, certificates and numbered paths](data/contractions/inputs_and_certificates.zip) |
 
 The first three programs use the Python standard library. With Python 3.10 or later, run them from the repository root.
 

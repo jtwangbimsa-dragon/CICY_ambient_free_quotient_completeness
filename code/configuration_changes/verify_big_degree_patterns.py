@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the 5+7+1 degree patterns and intersections in Appendix D.8.
+"""Derive the 5+7+1 degree patterns and intersections in Appendix C.8.
 
 Python 3, standard library only.  No CICY-list data or precomputed tensor
 is used.  All polynomials are sparse dictionaries with integer coefficients.

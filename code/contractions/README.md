@@ -1,6 +1,6 @@
 # Ineffective contractions
 
-These programs accompany §5.2.2 and Appendix E. The [input and certificate archive](../../data/contractions/inputs_and_certificates.zip) contains the chosen matrices, the finite lists and numerical certificates, and a separate path for each of the 2,635 extended-class entries.
+These programs accompany §5.2.2 and Appendix D. The [input and certificate archive](../../data/contractions/inputs_and_certificates.zip) contains the chosen matrices, the finite lists and numerical certificates, and a separate path for each of the 2,635 extended-class entries.
 
 | Calculation | Entry point | Result to check |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ python3 check_certificates.py
 python3 verification/construction_chains/verify.py
 ```
 
-To recompute the Appendix E results from the supplied input snapshot, run the following commands in the same directory. The `roots` calculation supplies the cubic tensors used by `square-zero`.
+To recompute the Appendix D results from the supplied input snapshot, run the following commands in the same directory. The `roots` calculation supplies the cubic tensors used by `square-zero`.
 
 ```bash
 python3 audit_contractions.py cores
