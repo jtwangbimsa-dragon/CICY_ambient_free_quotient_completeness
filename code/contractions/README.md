@@ -4,9 +4,20 @@ These programs accompany §5.2.2 and Appendix D. The [input and certificate arch
 
 | Calculation | Entry point | Result to check |
 | --- | --- | --- |
-| Enumerate the auxiliary surface configurations and merged-column partitions, compute characteristic numbers and check the determinant identities | [audit_contractions.py](audit_contractions.py) | Fourteen candidate contraction types remain for `B₀ ≥ 2`. The paper gives determinant constructions for eleven and excludes the other three. |
+| Enumerate the surface configurations and partitions, compute characteristic numbers and check polynomial identities | [audit_contractions.py](audit_contractions.py) | Fourteen candidate contraction types remain for `B₀ ≥ 2`. Appendix D.2 gives determinant constructions for eleven. Appendix D.3 excludes the other three. |
 | Check the product-surface exclusions from the matrices by an independent calculation | [check_certificates.py](check_certificates.py) | 45 of the 50 candidates have a cubic irreducibility certificate. Each of the five remaining entries has eleven classes satisfying the square-zero test. |
-| Follow the recorded contractions from each favourable matrix to its original matrix and check the graph presentations | [verify.py](verification/construction_chains/verify.py) · [check_extended_inputs.py](verification/construction_chains/check_extended_inputs.py) | 2,635 entries and 5,584 contraction steps. For the 71 graph cases, the separate check starting before the graph embeddings finds 431 matrices and 737 choices of a matrix and a row. |
+| Follow the recorded contractions and check the graph presentations | [verify.py](verification/construction_chains/verify.py) · [check_extended_inputs.py](verification/construction_chains/check_extended_inputs.py) | The 2,635 chains use six types in 5,584 steps. The external Chow product is nonzero at every step, including all 144 steps for the 71 entries requiring graph embeddings. |
+
+For each step the checker finds the unique minimal row set, matches its merged column, partition and unchanged internal columns to Appendix D.2 up to permutations, and multiplies the external divisor classes in the ambient Chow ring.
+
+| Steps counted with multiplicity | (ii) | (v) | (vi) | (viii) | (x) | (xi) | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All recorded construction chains | 187 | 840 | 1,963 | 187 | 1,110 | 1,297 | 5,584 |
+| Of these, chains for the 71 graph entries | 5 | 24 | 45 | 5 | 30 | 35 | 144 |
+
+A separate enumeration starts from the 71 favourable matrices before graph embedding and follows every eligible row deletion. It finds 431 distinct labelled matrices and 737 choices of a matrix and a row, spanning nine D.2 types.
+
+For Appendix D.3, the `geometry` calculation verifies the factorization of the binary quadratic and the rank of the map from the second root to the coefficient vector. In the four monomials of bidegree (1,1), adjoining `t₀s₁ − t₁s₀` to the three coordinates raises the rank from three to four. The geometric argument for pulling these sections back to the threefold is in the paper.
 
 ## Run the calculations
 

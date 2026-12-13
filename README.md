@@ -353,6 +353,6 @@ cd code/FINITE_PICARD_ACTION
 python -m pytest -q tests
 ```
 
-The small end-to-end example in Section 4 additionally checks that all four
+The small end-to-end example in Section 5 additionally checks that all four
 public entry points accept a fresh configuration rather than a frozen result
 record.

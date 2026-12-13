@@ -6,14 +6,17 @@ from itertools import combinations
 import json
 from pathlib import Path
 import re
+import sys
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-DATA = ROOT / "release_staging/CICY_ambient_free_quotient_completeness_github/data"
-CATALOGUES = HERE.parent / "CICY_7509_independent_20261122/catalogue"
-PATHS = (ROOT / "output/lean/pro_continuation_review_20261025/received_bundle"
-         / "CICY_Lean_Pro_compact_20261024/lean/data_replay/validation/presentation_paths")
+CONTRACTIONS = HERE.parents[1]
+sys.path.insert(0, str(CONTRACTIONS))
+from audit_contractions import canonical, chow_product
+
+DATA = HERE / "data"
+CATALOGUES = HERE / "catalogues"
+PATHS = HERE / "paths"
 
 
 def parse_matrix(value):
@@ -56,6 +59,90 @@ def schur_terms(active):
     b = Counter(tuple(sorted((i,) + j)) for i in active for j in combinations(active, 3))
     assert all(a[k] >= v for k, v in b.items())
     return a - b
+
+
+# Appendix D.2, in manuscript order. Each letter stands for one unit of
+# degree on its row, e.g. "ta" denotes t+a. Keep the split parts separate
+# from the unchanged internal columns, even if two degrees coincide.
+#             (split parts,         unchanged columns)
+D2 = {
+    "i":     (("ta", "tb"),         ()),
+    "ii":    (("t", "a", "tb"),     ()),
+    "iii":   (("t", "t", "a", "b"), ()),
+    "iv":    (("z", "za"),          ()),
+    "v":     (("z", "z", "a"),      ()),
+    "vi":    (("t", "a", "b"),      ()),
+    "vii":   (("z", "ta"),          ("zt",)),
+    "viii":  (("z", "t", "a"),      ("zt",)),
+    "ix":    (("w", "w"),           ()),
+    "x":     (("x", "y"),           ("xy",)),
+    "xi":    (("x", "y"),           ("xt", "yt")),
+}
+
+
+def reconstruction_types():
+    """Match the eleven displayed partitions to the D.1 enumeration."""
+    dimension = dict(t=1, a=1, b=1, x=2, y=2, z=2, w=3)
+    types = {}
+    for label, (split, unchanged) in D2.items():
+        rows = sorted(set("".join(split + unchanged)))
+        ns = [dimension[r] for r in rows]
+        parts = [[u.count(r) for r in rows] for u in split]
+        Q = [[q.count(r) for r in rows] for q in unchanged]
+        c = list(map(sum, zip(*parts)))
+        b = [n + 1 - c[i] - sum(q[i] for q in Q) for i, n in enumerate(ns)]
+        key = canonical(ns, b, Q, c, parts)
+        assert key not in types
+        types[key] = label
+    records = json.loads((CONTRACTIONS / "marked_partitions.json").read_text())["final"]
+    candidates = {canonical(r["ns"], r["b"], r["Q"], r["p"], r["parts"]) for r in records}
+    assert len(candidates) == len(records) == 14 and len(types) == 11
+    assert types.keys() <= candidates
+    return types
+
+
+def classify_step(q, kept, active, new, types):
+    """Check the minimal surface, the external curve class and the D.2 type."""
+    ns = [sum(row) - 1 for row in new]
+    merged, *unchanged = zip(*new)
+    rows = set(range(len(ns)))
+
+    def support(column):
+        return {i for i, d in enumerate(column) if d}
+
+    # Search supersets of supp(c) in increasing size. Only supersets of
+    # already qualified blocks can be skipped when testing uniqueness.
+    required = support(merged)
+    optional = sorted(rows - required)
+    supports = [support(qj) for qj in unchanged]
+    minimal = []
+    for size in range(len(optional) + 1):
+        for extra in combinations(optional, size):
+            I = required.union(extra)
+            if any(J <= I for J in minimal):
+                continue
+            d = sum(ns[i] for i in I) - sum(s <= I for s in supports)
+            if d <= 3:
+                assert d == 3, (new, I, d)
+                minimal.append(I)
+    assert len(minimal) == 1, (new, minimal)
+    I = minimal[0]
+    inside, outside = sorted(I), sorted(rows - I)
+    internal = [col for col, s in zip(unchanged, supports) if s <= I]
+    external = [col for col, s in zip(unchanged, supports) if not s <= I]
+    ext_ns = [ns[i] for i in outside]
+    ext_cols = [[col[i] for i in outside] for col in external]
+    assert sum(ext_ns) == len(ext_cols) + 1
+    assert chow_product(ext_ns, ext_cols), ("zero external Chow product", new, I)
+
+    b = [sum(col[i] for col in external) for i in inside]
+    Q = [[col[i] for i in inside] for col in internal]
+    c = [merged[i] for i in inside]
+    parts = [[q[kept[i]][j] for i in inside] for j in active]
+    assert all(map(any, parts)) and list(map(sum, zip(*parts))) == c
+    key = canonical([ns[i] for i in inside], b, Q, c, parts)
+    assert key in types, ("no D.2 reconstruction", key)
+    return types[key]
 
 
 def validate_step(q, step):
@@ -137,7 +224,7 @@ def fills_product(monomial, available, q):
     return all(augment(f, set()) for f in range(len(monomial)))
 
 
-def verify_closure(source, seeds):
+def verify_closure(source, seeds, types):
     def as_state(matrix):
         return tuple(sorted(zip(*matrix)))
     def digits(value, count):
@@ -162,6 +249,7 @@ def verify_closure(source, seeds):
     todo = [as_state(q) for _, q in seeds.values()]
     reached = set()
     edges = {}
+    closure_types = Counter()
     while todo:
         s = todo.pop()
         if s in reached:
@@ -177,14 +265,19 @@ def verify_closure(source, seeds):
             if any(fills_product(outside + list(m), kept, q) for m in schur_terms(active)):
                 continue
             child = [[sum(q[r][j] for j in active)] + [q[r][j] for j in outside] for r in kept]
+            closure_types[classify_step(q, kept, active, child, types)] += 1
             edges[s, i] = as_state(child)
             todo.append(edges[s, i])
     assert len(declared) == len(set(declared.values())) and set(declared.values()) == reached
     assert proof_edges == edges
-    return len(reached), len(edges)
+    return len(reached), len(edges), closure_types
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O so that certificate checks are enabled.")
+    types = reconstruction_types()
+    path_types, graph_types = Counter(), Counter()
     cohort = json.loads((DATA / "extended_2635_nums.json").read_text())
     nums = sorted(set(cohort["nums"]))
     assert len(nums) == len(cohort["nums"]) == cohort["count"] == 2635
@@ -219,7 +312,12 @@ def main():
         assert p["Num"] == n and p["selected"] == selected[n] and p["original"] == original[n]
         state = selected[n]
         for step in p["steps"]:
+            before = state
             state, dim, terms = validate_step(state, step)
+            label = classify_step(before, step["other_rows"], step["selected_columns"], state, types)
+            path_types[label] += 1
+            if ngraph:
+                graph_types[label] += 1
             edges[bool(ngraph)] += 1
             dimensions[dim] += 1
             schur[bool(ngraph)] += terms
@@ -240,8 +338,23 @@ def main():
     assert literal == gr, (len(literal), sorted(set(gr) - set(literal)))
     members = re.search(r"^def entries : List Raw := \[([^\n]+)\]$", source, re.M)[1].split(",")
     assert members == [f"input{n}" for n in sorted(gr)]
-    states, zero = verify_closure(source, gr)
+    states, zero, closure_types = verify_closure(source, gr, types)
+    assert len(gr) == 71 and double == [4087, 5150]
+    assert sum(path_types.values()) == 5584 and len(path_types) == 6
+    assert sum(graph_types.values()) == edges[True] == 144
+    assert (states, zero) == (431, 737)
+
+    def frequency(counts):
+        return " ".join(f"({t}) {counts[t]}" for t in D2 if counts[t])
+
+    print(f"{len(nums)} recorded chains, {sum(path_types.values())} steps, "
+          f"{len(path_types)} D.2 types — {frequency(path_types)}")
+    print(f"Subset for the {len(gr)} graph entries, {sum(graph_types.values())} steps "
+          f"— {frequency(graph_types)}")
+    print(f"Nonzero external Chow products on {sum(path_types.values())} recorded steps, "
+          f"including {sum(graph_types.values())}/{edges[True]} steps before graph embeddings")
     print("Pregraph closure matrices and zero Schur coefficient edges", states, zero)
+    print(f"Separate pregraph closure, {len(closure_types)} D.2 types — {frequency(closure_types)}")
     print("Graph counts", sorted(counts.items()), "double graph entries", double)
     print("Contraction steps, by whether graph follows", sorted(edges.items()))
     print("Steps by deleted dimension", sorted(dimensions.items()))

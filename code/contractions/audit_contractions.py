@@ -492,21 +492,37 @@ def root_background():
         extended_definiteness_recomputed=len(definite),extended_results=definite))
     print("direct certificates",len(direct),"extended fresh definiteness",len(definite),flush=True)
 
-def geometry_identities():
-    """Small exact calculations used in the paper proof."""
+def additional_section():
+    """Appendix D.3. Check the two-root parametrization and the fourth section."""
     import sympy as sp
-    ns=(1,1,1,2)  # t,a,b,D on the split index-four surface
-    columns=[(2,0,0,1),(0,1,0,1),(0,0,1,1)]
-    P=chow_product(ns,columns)
-    matrix=[[intersection(ns,P,(i,j)) for j in range(4)] for i in range(4)]
-    pairing=lambda u,v:sum(u[i]*matrix[i][j]*v[j] for i in range(4) for j in range(4))
-    D=(0,0,0,1);a=(0,1,0,0);b=(0,0,1,0);anticanonical=(0,1,1,0)
-    classes=[D,tuple(D[i]-a[i] for i in range(4)),
-             tuple(D[i]-b[i] for i in range(4)),
-             tuple(D[i]-a[i]-b[i] for i in range(4))]
-    chi=[1+sp.Rational(pairing(L,L)+pairing(L,anticanonical),2) for L in classes]
-    assert pairing(D,D)==pairing(D,a)==pairing(D,b)==2
-    assert chi==[4,1,1,0]
+    t0, t1, s0, s1, u0, u1 = sp.symbols("t0 t1 s0 s1 u0 u1")
+    v = sp.Matrix([t1*s1, -(t0*s1 + t1*s0), t0*s0])
+    quadratic = v[0]*u0**2 + v[1]*u0*u1 + v[2]*u1**2
+    assert sp.expand(quadratic - (t1*u0 - t0*u1)*(s1*u0 - s0*u1)) == 0
+
+    # For each projective t the map s -> v has rank two, including at s=t.
+    M = v.jacobian([s0, s1])
+    minors = [M.extract(pair, [0, 1]).det() for pair in it.combinations(range(3), 2)]
+    assert minors == [t1**2, -t0*t1, t0**2]
+
+    basis = [t0*s0, t0*s1, t1*s0, t1*s1]
+    extra = t0*s1 - t1*s0
+    sections = sp.Matrix([*v, extra])
+    coeff = sp.Matrix([[f.coeff(m) for m in basis] for f in sections])
+    assert coeff * sp.Matrix(basis) == sections
+    assert coeff[:3, :].rank() == 3 and coeff.rank() == 4
+    return dict(quadratic_factorization_verified=True, fibre_minors=list(map(str, minors)),
+                basis=list(map(str, basis)), fourth_section=str(extra),
+                section_matrix=[list(map(int, row)) for row in coeff.tolist()],
+                coordinate_rank=coeff[:3, :].rank(), section_rank=coeff.rank())
+
+
+def geometry_identities():
+    """Exact calculations for the determinant constructions and additional section."""
+    import sympy as sp
+    if not __debug__:
+        raise RuntimeError("Run without -O so that certificate checks are enabled.")
+    section = additional_section()
     aa=sp.symbols('a0:2');bb=sp.symbols('b0:2')
     A=sp.Matrix(2,2,sp.symbols('A0:4'));B=sp.Matrix(2,2,sp.symbols('B0:4'))
     block=A.adjugate().row_join(B).col_join(sp.Matrix([[aa[0],aa[1],0,0],[0,0,bb[1],-bb[0]]]))
@@ -524,10 +540,12 @@ def geometry_identities():
     # B(t)=-P02*t1+P12*t0, C(t)=-P20*t1+P21*t0.
     assert polynomial.coeff_monomial(lam).subs(coeff[2,2],0)==coeff[1,2]*coeff[2,0]-coeff[0,2]*coeff[2,1]
     save("geometry_identities.json",dict(python=platform.python_version(),sympy=sp.__version__,
-         split_surface_intersection_matrix=matrix,index_four_chi=list(map(int,chi)),
+         additional_section=section,
          four_by_four_determinant_identity=True,three_by_three_determinant_identity=True,
          F1_determinant_identity=True,bilinear_pencil_coefficients_verified=True))
-    print("Surface RR indices and four determinant identities: exact checks passed.",flush=True)
+    print("D.2 determinant calculations passed. D.3 root parametrization verified.",
+          "Section ranks before and after adding the fourth section",
+          section["coordinate_rank"], section["section_rank"], flush=True)
 
 
 if __name__ == "__main__":
