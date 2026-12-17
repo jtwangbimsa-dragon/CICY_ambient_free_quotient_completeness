@@ -1,5 +1,9 @@
 # Ineffective contractions
 
+> This is an earlier, separate contraction calculation. Its section numbers,
+> Appendix D references and move types are historical. The revised manuscript
+> uses [the current Appendix D certificates](../../beta/appendix_d) for the other 311 entries.
+
 These programs accompany §§5.2.2–5.2.3 and Appendix D. The [input and certificate archive](../../data/contractions/inputs_and_certificates.zip) contains the chosen matrices, the finite lists and numerical certificates, and a separate path for each of the 2,635 extended-class entries.
 
 | Calculation | Entry point | Result to check |

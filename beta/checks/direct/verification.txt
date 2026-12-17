@@ -1,0 +1,12 @@
+Burnside totals 24 1350 123243 connected 24 1050 95443
+Distinct reduced candidates 95443 targets in Euler ranges 68405
+Equal-Euler pairs 13358105, numerical matches 23608
+All pairs from the numerical search agree with the supplied table.
+Big-row counts and c2 totals agree on all 23608 numerical pairs.
+Pairs by big-row count [(0, 7061), (1, 15152), (2, 1385), (3, 10)]
+Starting entries with identical P1 rows 261 without 4613
+Distinct starting matrices 4615 targets 14387 tree edges 9772 {'kappa': 555, 'alpha': 8942, 'zeta': 275}
+Candidate pairs 23608 excluded 3607 kept 20001 distinct pairs of roots 102
+Changed multiset of dimensions >= 4: 8574 pairs, 494 entries.
+Entries 7447 and 7487 have the same 315 numerical candidates and disjoint reachable sets of 45 and 270.
+Verified the 4874 per-entry counts and all 20001 paths and matrices.

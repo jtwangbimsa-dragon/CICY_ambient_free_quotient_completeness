@@ -1,5 +1,9 @@
 # All standard ineffective contraction sequences for the 2,635 extended-class entries
 
+> This is an earlier, separate contraction calculation. Its section numbers,
+> Appendix D references and move types are historical. The revised manuscript
+> uses [the current Appendix D certificates](../../../beta/appendix_d) for the other 311 entries.
+
 This independent numerical check accompanies the end of §5.2.2. Starting from the [2,635 chosen presentations](../../../data/chosen_configurations/02_extended_class_2635.csv), the two searches agree on all **781,624 nonempty sequences**. Every step has nonzero external Chow product and belongs to one of nine of the eleven types in Appendix D.2.
 
 [Results by CICY number](../../../data/contractions/extended2635/summary_2635.csv) · [Counts by length](../../../data/contractions/extended2635/paths.json) · [Counts by type](../../../data/contractions/extended2635/closure.json) · [All records](../../../data/contractions/extended2635)

@@ -1,0 +1,33 @@
+Checking universe
+including disconnected 24 1350 123243 connected 24 1050 95443
+distinct 95443 filtered {'Euler': 12799, 'index': 9645} pairings [24, 36, 48, 54]
+Checking rows
+242: 24 6 6  36 68 8  48 1647 54  
+1215: 24 3 3  36 15 7  48 207 21  
+1306: 24 6 6  36 43 5  48 387 33  
+2104: 24 6 6  36 67 7  48 993 51  
+3620: 24 6 6  36 40 4  48 237 33  54 449 1  
+4415: 24 3 3  36 19 6  48 147 21  
+5967: 24 3 3  36 18 4  48 66 12  
+5982: 24 3 3  36 10 3  48 33 12  54 55 1  
+7664: 24 3 3  36 2 2  48 24 12  54 78 1  
+7800: 24 3 3  36 16 3  48 48 12  
+Checking match
+tested Counter({1215: 5538, 1306: 5538, 242: 2119, 3620: 1582, 2104: 211, 4415: 102, 5967: 62, 5982: 62, 7800: 20, 7664: 11}) hits Counter({7800: 13, 1306: 3, 2104: 3, 242: 3, 3620: 3, 5967: 2, 4415: 2, 1215: 2, 7664: 2, 5982: 2})
+Checking independent
+Second enumeration matches in all 40 row tests.
+Second matching agrees on all 35 matrices.
+Checking links
+242 3 3 0 0
+1215 2 2 0 0
+1306 3 3 0 0
+2104 3 3 0 0
+3620 3 3 0 0
+4415 2 2 0 0
+5967 2 2 0 0
+5982 2 2 0 0
+7664 2 2 0 0
+7800 13 13 0 0
+Checking more
+Checked the ten index constraints and all deletion orders to the ten original matrices.
+All finite checks passed.

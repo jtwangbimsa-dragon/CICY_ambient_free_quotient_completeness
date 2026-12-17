@@ -1,0 +1,11 @@
+Num,h11,Euler,initial contractions (1-based),states,move labels,non-diagonal changes
+242,12,-12,"[1, 4]",3,alpha gamma,alpha
+1215,9,-24,[1],2,alpha gamma,alpha
+1306,9,-24,"[1, 4]",3,alpha gamma,alpha
+2104,11,-30,"[1, 4]",3,alpha gamma,alpha
+3620,9,-36,"[1, 5]",3,alpha gamma,alpha
+4415,8,-42,[1],2,alpha gamma,alpha
+5967,6,-54,[1],2,alpha gamma,alpha
+5982,6,-54,[1],2,alpha gamma,alpha
+7664,5,-90,[1],2,alpha gamma,alpha
+7800,5,-108,[1],13,alpha beta delta epsilon eta gamma kappa zeta,alpha beta delta epsilon eta kappa zeta

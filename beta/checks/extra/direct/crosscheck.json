@@ -1,0 +1,9 @@
+{
+ "prime_tests": 12591,
+ "passed": 980,
+ "entries": 4874,
+ "koszul_evaluations": 520572,
+ "permutations": 10869,
+ "excluded": 4501,
+ "admissible": 373
+}

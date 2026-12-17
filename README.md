@@ -1,42 +1,46 @@
-# Configuration-level verification of the CICY completeness criteria
+# Towards a full classification of free quotients of CICY threefolds
 
-## Chosen configuration matrices
+This release supplies the computational evidence for the revised Beta manuscript. The unit of counting is the standard CICY list number. Different numbers can describe the same matrix or deformation type. Of the original 7,890 numbers, the study omits 22 products and 48 non-products without a suitable favourable presentation.
 
-Each table gives the standard CICY list number, the dimensions of the ambient projective factors, the full matrix used in the paper, and its source. Entries are sorted by CICY number. In the matrix, rows follow the order of the ambient factors and columns correspond to the defining equations. For graph presentations, the table gives the matrix after the graph embedding.
+[Results for all 7,820 entries](beta/entries.csv) · [Reproduction guide](beta/README.md) · [Catalogue records](beta/catalogues) · [Appendix D](beta/appendix_d) · [SHA-256 manifest](SHA256SUMS)
 
-| Table | Entries | Result in the paper |
-| --- | ---: | --- |
-| [1. Direct class](data/chosen_configurations/01_direct_class_4874.csv) | 4,874 | E1–E3 hold. On every smooth member of the chosen configuration, every automorphism extends to the ambient product. |
-| [2. Extended class](data/chosen_configurations/02_extended_class_2635.csv) | 2,635 | E1, E3 and E2χ hold. Every finite free action on a smooth member of the chosen configuration is induced by an ambient action. |
-| [3. Identity chains — free equivariant deformation](data/chosen_configurations/03_identity_chains_equivariant_deformation_3608.csv) | 3,608 | Along any finite chain of configuration identities as in §5.1.3, a smooth final member and its given free action can deform together to a member of the chosen configuration. |
-| [4. Identity chains — isomorphism](data/chosen_configurations/04_identity_chains_isomorphism_3548.csv) | 3,548 | Along the same chains, every smooth final member is isomorphic to a member of the chosen configuration. The isomorphism carries the given free action and hence its quotient. |
-| [5. All rows big — isomorphism throughout the deformation type](data/chosen_configurations/05_deformation_type_all_rows_big_13.csv) | 13 | Every original row class has positive cube. Every smooth CICY threefold in the same smooth projective deformation type admits the chosen configuration. |
-| [6. Mixed chains — isomorphism](data/chosen_configurations/06_mixed_chains_isomorphism_4613.csv) | 4,613 | For the mixed sequences in §5.1.2, every smooth final member is isomorphic to a member of the chosen configuration. |
+| Question | Direct | Extended | Other | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Entries | 4,874 | 2,635 | 311 | 7,820 |
+| Some smooth member of the chosen configuration admits a nontrivial finite free action | 74 | 10 | 136 | 220 |
+| Every such action on every smooth member is ambient | 4,874 | 2,635 | 176 | 7,685 |
+| Excluded throughout the smooth projective deformation type by the tests in Section 5 | 4,501 | 2,625 | — | 7,126 |
 
-Tables 1 and 2 together list 7,509 distinct CICY numbers. In Tables 3 and 4, adjacent configurations have a common smooth member and compatible divisor markings. By the corollary in Appendix C.5, Tables 4 and 6 are obtained from Tables 3 and 1, respectively, by excluding matrices with two ℙ¹ rows that agree in every column. Table 4 is the intersection of Tables 3 and 6 and contains Table 5.
+The 220 positive entries comprise **85** with ambient realization proved for every free action, **67** with a counterexample and **68** for which ambient realization remains open. The other 7,600 entries satisfy the ambient statement vacuously. The last line concerns an entire deformation type. A dash means this test was outside the scope of that class.
 
-## Calculations for configuration changes
+## Reproduction
 
-| Paper result | Program |
-| --- | --- |
-| The bound on surface Picard numbers for the 4,874 direct-class entries in §5.1.2 | [Triple intersections and row supports](code/configuration_changes/verify_surface_rank.py) · [Data and proof of the test](data/surface_rank) |
-| The 13 all-big matrix types in §5.1.3 and Appendix C.8, with their triple intersections | [All-big degree patterns](code/configuration_changes/verify_big_degree_patterns.py) |
-| The 57 additional direct-class entries in §5.1.3, giving 3,551 + 57 = 3,608 | [Row-budget calculation](code/configuration_changes/verify_row_budget.py) |
-| Product hypersurfaces of degrees two and four in §5.2.3 and Appendix D.4 | [Cubic tests and the example 7233](code/contractions/README.md#the-degree-two-and-degree-four-identities) · [Certificates](data/contractions/identity_products.json) |
-| The contraction types, independent certificate checks and 2,635 construction chains in §5.2.2 and Appendix D | [Contraction programs and instructions](code/contractions/README.md) · [Inputs, certificates and numbered paths](data/contractions/inputs_and_certificates.zip) |
+Use Python 3.12.2, the [pinned numerical packages](requirements.txt) and a C++17 compiler with support for unsigned 128-bit integers and signed overflow checks. From the root of a fresh checkout, keep assertions enabled and run
 
-The first four programs use the Python standard library. With Python 3.10 or later, run them from the repository root.
-
-```bash
-python3 code/configuration_changes/verify_surface_rank.py
-python3 code/configuration_changes/verify_big_degree_patterns.py
-python3 code/configuration_changes/verify_row_budget.py data/cicy_criteria_input_7820.jsonl
-python3 code/contractions/identity_products.py
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 -B beta/replay.py
+python3 -B beta/replay.py --full
 ```
 
-The [plane-class enumeration](code/configuration_changes/verify_degree_two_identity.py) is an optional calculation for the separate reconstruction problem. The proof in §5.2.3 uses the product tests above.
+The first run checks file digests, all catalogue links, the per-entry totals, the indexed fixed-point witnesses and the 64 directed lattice assignments. The second also runs the numerical searches serially, including the four criteria and the checks of the recorded construction chains. Both work in a temporary directory. The [guide](beta/README.md) describes the tests, expected counts and their mathematical assumptions. The programs use the published smooth free examples as input. They verify finite computations and rely on the geometric proofs in the manuscript.
 
-## Verification programs
+## Chosen configurations and identity chains
+
+| Class | Matrices and certificates |
+| --- | --- |
+| [4,874 direct entries](data/chosen_configurations/01_direct_class_4874.csv) | E1–E3 and coverage up to free equivariant deformation along compatible identity chains. [All reachable reduced matrices and paths](beta/checks/direct) · [Surface rank bound](data/surface_rank) |
+| [4,613 direct entries without repeated projective-line rows](data/chosen_configurations/06_mixed_chains_isomorphism_4613.csv) | The same chains give isomorphism coverage. [Breakdown of the complementary 261 entries](beta/checks/coverage_261.csv) |
+| [2,635 extended entries](data/chosen_configurations/02_extended_class_2635.csv) | E1, E3 and E2χ. [Entry counts](beta/CICY_2635_status.csv) · [Trees and selected representatives](beta/checks/extended) · [Ten exceptional entries and 35 matrices](beta/checks/ten) |
+| [311 further entries](beta/appendix_d/chosen_311.csv) | [4,082 involution witnesses](beta/appendix_d/involutions.csv) · [Three further exclusions and 6502](beta/appendix_d/lattice_checks.csv) · [135 reconstruction links](beta/appendix_d/recovery.csv) |
+
+Each edge in a tree records a shared smooth member with the required compatibility of divisor classes. In particular, the graph construction for κ carries each smooth member with a (2,1) equation to the presentation with two bilinear equations. A path may traverse the corresponding edge either way. The table of [chosen configurations](data/chosen_configurations) distinguishes the active files from older subsets.
+
+The [input schema](data/INPUT_SCHEMA.md) and [provenance](data/PROVENANCE.md) distinguish original, selected and working configurations. The [earlier contraction data](code/contractions) include the 2,635 recorded paths and their 5,584 steps. A [separate exhaustive contraction search](code/contractions/extended2635) is available as supplementary material. Its move labels belong to the earlier contraction classification.
+
+## Individual programs for the four criteria
 
 This folder contains the configuration matrices and the programs needed to
 recompute the four criteria used in the accompanying paper:
@@ -52,9 +56,7 @@ accept the previously generated result tables as proof input.  Output is
 written to `reproduction_output/`, which is intentionally absent from the
 distributed archive.
 
-These programs verify the completeness criteria. The subsequent classification
-of free actions into 2,625 negative cases and ten `C_3` families is described
-in the paper.
+The [classification checks](beta/README.md) apply after these criteria. For the full release replay, [extended_e2chi.py](beta/checks/extra/picard/extended_e2chi.py) handles all 2,635 cases directly using the stabilizer chain. The single-matrix program below offers a separate E2χ implementation.
 
 ## 1. Mathematical input
 
@@ -159,7 +161,7 @@ python code/verify_configuration.py \
 
 For a matrix outside the bundled catalogue, the reader must additionally give
 `--h11`, `--favourable-certified`, and `--standard-nonproduct-cicy`, as in
-Section 5.  These are mathematical hypotheses that cannot be proved from the
+the mathematical input above.  These are mathematical hypotheses that cannot be proved from the
 integer entries of a bare matrix.  Omitting either hypothesis causes the
 E1-dependent conclusion to remain unresolved.
 
@@ -358,6 +360,6 @@ cd code/FINITE_PICARD_ACTION
 python -m pytest -q tests
 ```
 
-The small end-to-end example in Section 5 additionally checks that all four
+The small end-to-end example in part 5 of this guide additionally checks that all four
 public entry points accept a fresh configuration rather than a frozen result
 record.
