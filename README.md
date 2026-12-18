@@ -2,16 +2,14 @@
 
 This release supplies the computational evidence for the revised Beta manuscript. The unit of counting is the standard CICY list number. Different numbers can describe the same matrix or deformation type. Of the original 7,890 numbers, the study omits 22 products and 48 non-products without a suitable favourable presentation.
 
-[Results for all 7,820 entries](beta/entries.csv) · [Reproduction guide](beta/README.md) · [Catalogue records](beta/catalogues) · [Appendix D](beta/appendix_d) · [SHA-256 manifest](SHA256SUMS)
+[7,509 results by CICY number](beta/entries.csv) · [7,820 inputs](data/cicy_criteria_input_7820.jsonl) · [Guide](beta/README.md) · [Checksums](SHA256SUMS)
 
-| Question | Direct | Extended | Other | Total |
-| --- | ---: | ---: | ---: | ---: |
-| Entries | 4,874 | 2,635 | 311 | 7,820 |
-| Some smooth member of the chosen configuration admits a nontrivial finite free action | 74 | 10 | 136 | 220 |
-| Every such action on every smooth member is ambient | 4,874 | 2,635 | 176 | 7,685 |
-| Excluded throughout the smooth projective deformation type by the tests in Section 5 | 4,501 | 2,625 | — | 7,126 |
+| Chosen configurations | Tests | Further data |
+| --- | --- | --- |
+| [4,874 direct](data/chosen_configurations/01_direct_class_4874.csv) | [E1–E3](code) and [prime and fixed-point tests](beta/checks/extra/direct) | [Counts by entry](beta/checks/direct/entry_counts.csv) and [reachable matrices with paths](beta/checks/direct/reachable.csv) |
+| [2,635 extended](data/chosen_configurations/02_extended_class_2635.csv) | [Integral basis](code/FINITE_PICARD_ACTION), [Picard actions](beta/checks/extra/picard/extended_e2chi.py) and [indices](beta/checks/indices.csv) | [Ten exceptional entries](beta/checks/ten) and [reconstruction](beta/checks/ten/recovery.csv) |
 
-The 220 positive entries comprise **85** with ambient realization proved for every free action, **67** with a counterexample and **68** for which ambient realization remains open. The other 7,600 entries satisfy the ambient statement vacuously. The last line concerns an entire deformation type. A dash means this test was outside the scope of that class.
+The paper proves ambient realization in the chosen presentations of all 7,509 entries. It proves isomorphism coverage of nontrivial free quotients for 7,487 entries and excludes nontrivial finite free actions throughout the smooth projective deformation type of 7,126 entries. The other 311 inputs lie outside these two classes.
 
 ## Reproduction
 
@@ -25,25 +23,15 @@ python3 -B beta/replay.py
 python3 -B beta/replay.py --full
 ```
 
-The first run checks file digests, all catalogue links, the per-entry totals, the indexed fixed-point witnesses and the 64 directed lattice assignments. The second also runs the numerical searches serially, including the four criteria and the checks of the recorded construction chains. Both work in a temporary directory. The [guide](beta/README.md) describes the tests, expected counts and their mathematical assumptions. The programs use the published smooth free examples as input. They verify finite computations and rely on the geometric proofs in the manuscript.
+The verifier checks file digests, catalogue links and the counts from the released tables. The full run also repeats the numerical searches in a temporary directory. The programs take the [published examples](beta/catalogues) as input and rely on the geometric arguments in the paper.
 
-## Chosen configurations and identity chains
+See the [input schema](data/INPUT_SCHEMA.md) and [provenance](data/PROVENANCE.md) for the original, selected and working matrices.
 
-| Class | Matrices and certificates |
-| --- | --- |
-| [4,874 direct entries](data/chosen_configurations/01_direct_class_4874.csv) | E1–E3 and coverage up to free equivariant deformation along compatible identity chains. [All reachable reduced matrices and paths](beta/checks/direct) · [Surface rank bound](data/surface_rank) |
-| [4,613 direct entries without repeated projective-line rows](data/chosen_configurations/06_mixed_chains_isomorphism_4613.csv) | The same chains give isomorphism coverage. [Breakdown of the complementary 261 entries](beta/checks/coverage_261.csv) |
-| [2,635 extended entries](data/chosen_configurations/02_extended_class_2635.csv) | E1, E3 and E2χ. [Entry counts](beta/CICY_2635_status.csv) · [Trees and selected representatives](beta/checks/extended) · [Ten exceptional entries and 35 matrices](beta/checks/ten) |
-| [311 further entries](beta/appendix_d/chosen_311.csv) | [4,082 involution witnesses](beta/appendix_d/involutions.csv) · [Three further exclusions and 6502](beta/appendix_d/lattice_checks.csv) · [135 reconstruction links](beta/appendix_d/recovery.csv) |
+<details>
+<summary>Individual programs, examples and tests for E1, E2, E3 and E2χ</summary>
 
-Each edge in a tree records a shared smooth member with the required compatibility of divisor classes. In particular, the graph construction for κ carries each smooth member with a (2,1) equation to the presentation with two bilinear equations. A path may traverse the corresponding edge either way. The table of [chosen configurations](data/chosen_configurations) distinguishes the active files from older subsets.
 
-The [input schema](data/INPUT_SCHEMA.md) and [provenance](data/PROVENANCE.md) distinguish original, selected and working configurations. The [earlier contraction data](code/contractions) include the 2,635 recorded paths and their 5,584 steps. A [separate exhaustive contraction search](code/contractions/extended2635) is available as supplementary material. Its move labels belong to the earlier contraction classification.
-
-## Individual programs for the four criteria
-
-This folder contains the configuration matrices and the programs needed to
-recompute the four criteria used in the accompanying paper:
+The four checks use the configuration matrices supplied here.
 
 1. the coefficient-independent section-space condition E3;
 2. the direct simultaneous E1--E2 certificate from vertical curves;
@@ -363,3 +351,5 @@ python -m pytest -q tests
 The small end-to-end example in part 5 of this guide additionally checks that all four
 public entry points accept a fresh configuration rather than a frozen result
 record.
+
+</details>

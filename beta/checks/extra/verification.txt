@@ -1,6 +1,0 @@
-Counter({'koszul_evaluations': 520572, 'prime_tests': 12591, 'permutations': 10869, 'entries': 4874, 'excluded': 4501, 'passed': 980, 'admissible': 373})
-E1: Counter({'unit': 117, 'RR': 44, 'curve': 11}) Lattice enumeration: Counter({'matrices': 513512, 'prime_orders': 30946, 'passed': 4082, 'stable_maps': 18})
-Counter({'paired': 1666, 'adjacent': 1471, 'simple': 683, 'direct': 218, 'permutation': 24, 'hall': 20}) Counter({('是', True): 65, ('否', True): 60, ('否', False): 47}) 22872064
-Counter({'paired': 1666, 'adjacent': 1471, 'simple': 683, 'direct': 218, 'permutation': 24, 'hall': 20}) 919 CacheInfo(hits=3728, misses=5313, maxsize=None, currsize=5313) CacheInfo(hits=4114, misses=15348, maxsize=None, currsize=15348)
-Cases 47 Candidates 1515 Traces Counter({0: 1273, -2: 203, 2: 39}) Peak RSS 19382272
-Traces Counter({0: 1273, -2: 203, 2: 39}) coefficients [((61, 4), 1), ((63, 4), 1), ((122, 2), 1), ((126, 2), 1), ((286, 2), 1), ((313, 2), 1), ((320, 2), 1), ((768, 4), 1), ((811, 4), 1), ((832, 4), 1), ((1333, 2), 1), ((1381, 2), 1), ((1424, 2), 1), ((2522, 4), 6), ((2530, 4), 6), ((3504, 4), 6), ((3511, 4), 6), ((4225, 2), 1), ((4232, 2), 1)] peak RSS 17530880

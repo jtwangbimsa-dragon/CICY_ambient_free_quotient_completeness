@@ -1,9 +1,0 @@
-Verified 74254 vertices, {'alpha': 65234, 'zeta': 860, 'kappa': 1257, 'eta': 10} and 6893 trees.
-The 2625 entries without free actions give 2217 source trees.
-Ordered equal-Euler comparisons between different trees: 721343
-Trees with no start using a representative above the smallest label: 1042
-Enumerated all row candidates for 2217 starting representatives.
-Verified all self matches and exactly 64 ordered matches between different trees.
-Directed pairs with independently tested reverse: 64 weight: 797 determinants: {1: 31, -1: 33}
-All 2635 entries agree. Complete lists: 2583 open: 52
-Known pairs: 65297 upper bound: 66094 difference: 797

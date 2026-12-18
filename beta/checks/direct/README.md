@@ -21,7 +21,7 @@ These are paths of configurations sharing smooth members with compatible divisor
 
 ## Reproducing the computation
 
-Keep this directory next to [the original input](../01_direct_class_4874.csv) inside checks. From checks/direct run
+The [input](../../../data/chosen_configurations/01_direct_class_4874.csv) comes from the direct table. From beta/checks/direct run
 
     python3 -B check.py
 

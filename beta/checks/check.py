@@ -8,7 +8,7 @@ from chow import invariants, coefficient
 
 p = Path(__file__).resolve().parent
 def load(k):
-    with next(p.glob(f"{k:02}_*.csv")).open(encoding="utf-8-sig") as f:
+    with next((p.parents[1]/"data/chosen_configurations").glob(f"{k:02}_*.csv")).open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             yield int(r['Num']), (tuple(json.loads(r['Ambient dimensions'])),
                 tuple(zip(*json.loads(r['Chosen configuration matrix']))))

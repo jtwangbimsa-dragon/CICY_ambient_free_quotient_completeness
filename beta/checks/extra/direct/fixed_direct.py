@@ -125,7 +125,7 @@ def test(n,M,s,p):
 def main():
     data={int(r['Num']):(tuple(json.loads(r['Ambient dimensions'])),
          tuple(map(tuple,json.loads(r['Chosen configuration matrix']))))
-          for r in table('01_direct_class_4874.csv')}
+          for r in table(base.parents[3]/'data/chosen_configurations/01_direct_class_4874.csv')}
     assert len(data)==4874
     triples={}
     for row in table('permutations.csv'):

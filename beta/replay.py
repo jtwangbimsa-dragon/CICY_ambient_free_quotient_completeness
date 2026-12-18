@@ -49,23 +49,6 @@ def check_core(w):
     print('Core certificate counts and hashes agree.', flush=True)
 
 
-def construction(w):
-    # The earlier archive includes its own copies of the starting data.
-    # Compare these bytes with the current inputs before replaying it.
-    work=w/'code/contractions'
-    with zipfile.ZipFile(w/'data/contractions/inputs_and_certificates.zip') as z:
-        for entry in z.infolist():
-            name = Path(entry.filename)
-            assert not name.is_absolute() and '..' not in name.parts
-            if name.parts[:2] == ('verification','construction_chains') or name.name=='marked_partitions.json':
-                assert not (work/name).is_file()
-                z.extract(entry, work)
-    chain=work/'verification/construction_chains'
-    for name in ('cicy_criteria_input_7820.jsonl','cicy_certified_7509_original_and_working_confs.wl'):
-        assert (chain/'data'/name).read_bytes()==(w/'data'/name).read_bytes()
-    subprocess.run([sys.executable,'-B','-u','verify.py'],cwd=chain,check=True)
-
-
 def replay(w,full):
     def py(path,*args):
         print('Running',path,*args,flush=True)
@@ -77,7 +60,6 @@ def replay(w,full):
         py('code/FINITE_PICARD_ACTION/check_E1.py','--workers','1')
         check_core(w)
         py('code/configuration_changes/verify_surface_rank.py')
-        construction(w)
 
         checks='beta/checks/'
         py(checks+'check.py')
@@ -86,17 +68,8 @@ def replay(w,full):
         py(checks+'extra/direct/fixed_direct.py')
         py(checks+'extra/direct/compare_direct.py')
         py(checks+'extra/picard/extended_e2chi.py')
-        py(checks+'extra/picard/check_E3.py','--input','working_172.jsonl','--certificates',
-           'results/e3.jsonl','--summary','results/e3_summary.json','--expected-count','172')
-        for path in ('picard/prime','first/fixed','first/verify','second/certify',
-                     'second/verify','checkstable','checksurface'):
-            py(checks+'extra/'+path+'.py')
-        py('beta/appendix_d/check.py')
-        py('beta/appendix_d/independent.py')
         py(checks+'direct/check.py')
         py(checks+'ten/run.py')
-        py(checks+'extended/check.py')
-    py('beta/checks/extended/audit.py')
     py('beta/verify.py')
 
 

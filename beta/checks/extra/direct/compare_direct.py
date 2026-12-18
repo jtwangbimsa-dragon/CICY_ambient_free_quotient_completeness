@@ -81,7 +81,7 @@ def probe(n,Q,s,p):
     return checks,bad
 def main():
     table={int(w['Num']):w for w in src('entries.csv')}
-    data={int(w['Num']):(tuple(json.loads(w['Ambient dimensions'])),multidegrees(json.loads(w['Chosen configuration matrix']))) for w in src('01_direct_class_4874.csv')}
+    data={int(w['Num']):(tuple(json.loads(w['Ambient dimensions'])),multidegrees(json.loads(w['Chosen configuration matrix']))) for w in src(d.parents[3]/'data/chosen_configurations/01_direct_class_4874.csv')}
     counts=Counter();left=set();candidate=set();stats=Counter()
     byentry=defaultdict(list)
     for row in src('permutations.csv'):

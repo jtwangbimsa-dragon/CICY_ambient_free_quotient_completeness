@@ -252,7 +252,7 @@ def verify_big_rows(S,T,raw):
     print('Starting entries with identical P1 rows',duplicates,'without',len(S)-duplicates,flush=True)
 
 if __name__=='__main__':
-    S=matrices(root.parent/'01_direct_class_4874.csv','Num','Chosen configuration matrix')
+    S=matrices(root.parents[2]/'data/chosen_configurations/01_direct_class_4874.csv','Num','Chosen configuration matrix')
     T=matrices(root/'targets.csv','Matrix','Configuration matrix')
     assert (len(S),len(T))==(4874,14387)
     raw={(int(r['entry']),int(r['target_label'])) for r in rows(root/'pairs.csv')}

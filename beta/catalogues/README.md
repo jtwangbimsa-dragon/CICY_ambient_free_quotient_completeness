@@ -27,4 +27,4 @@ python3 -B beta/catalogues/extract.py cicyquotients.m CyclicSymData.m
 python3 -B beta/replay.py
 ```
 
-The extractor reads text fields and never executes the Mathematica files. [links.py](../links.py) compares every in-scope Oxford matrix digest to the original with that number and every cyclic digest to the selected matrix. It checks all 116 records used as candidates by the Appendix D recovery calculation.
+The extractor reads text fields and never executes the Mathematica files. [links.py](../links.py) compares every in-scope Oxford matrix digest to the original with that number and every cyclic digest to the selected matrix.

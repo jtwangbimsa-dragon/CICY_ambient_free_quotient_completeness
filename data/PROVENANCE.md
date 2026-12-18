@@ -16,8 +16,7 @@ provides the favourable matrices and explains their numbering and fields.
 The two tables in this folder have one entry for each of the 7,820 CICY
 numbers considered here. The two core routes certify 7,509 entries. The filename
 `cicy_open_311_original_and_working_confs.wl` denotes the complement of those
-routes. Appendix D treats these 311 entries separately. The [current results](../beta/entries.csv)
-give the existence and ambient conclusions for every number. Each record uses the following fields.
+routes. Each record uses the following fields.
 
 - `OriginalConf` is the standard-list `Conf` for that `Num`;
 - `WorkingConf` is the matrix tested by the programs;

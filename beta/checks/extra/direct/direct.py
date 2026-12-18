@@ -6,7 +6,7 @@ from itertools import combinations_with_replacement as triple, permutations, pro
 from collections import Counter, defaultdict
 
 D = Path(__file__).resolve().parent
-IN = D
+IN = D.parents[3] / "data/chosen_configurations"
 OUT = D
 
 

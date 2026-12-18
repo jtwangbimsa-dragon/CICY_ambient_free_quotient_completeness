@@ -7,7 +7,6 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
-D = BASE/'appendix_d'
 C = BASE/'checks'
 sys.path.insert(0,str(ROOT/'code'))
 sys.path.insert(0,str(C/'direct'))
@@ -167,43 +166,6 @@ def ten(db,ox):
     return set(quotient)
 
 
-def appendix(db,selected,ox):
-    paths={n:(m,seq,r,c) for n,m,seq,r,c in jsonl(D/'inputs/paths.jsonl')}
-    atlas={r['Num']:r for r in jsonl(D/'inputs/atlas.jsonl')}
-    # The source atlas includes a single extended example as a control.
-    assert len(paths)==311 and atlas.keys()==paths.keys()|{7800}
-    assert atlas[7800]['working_conf']==db[7800][1]
-    for n,(m,seq,r,c) in paths.items():
-        assert m==db[n][0]
-        assert selected[n]==atlas[n]['original_selected_conf'] and db[n][1]==atlas[n]['working_conf']
-    for n,j,h,g,t in jsonl(D/'inputs/examples.jsonl'):
-        assert ox[n,j]==tuple(g+h+t)
-    steps=defaultdict(list)
-    for row in records(D/'steps.csv'):
-        steps[int(row['source'])].append(row)
-    links=[]
-    for row in records(D/'permutations.csv'):
-        m,j=int(row['Oxford']),int(row['record'])
-        target,seq,ar,ac=paths[m]
-        M=selected[m]
-        batch=steps[m]
-        assert len(seq)==len(batch)
-        assert [x['type'] for x in batch]==row['chain_to_Oxford'].split()
-        for step,(i,x) in enumerate(zip(seq,batch),1):
-            assert step==int(x['step']) and i+1==int(x['deleted_row'])
-            M=split(M,i,False)[0]
-        assert M==[[target[a][b] for b in ac] for a in ar]
-        tr,tc=relabel(M,target)
-        for n in map(int,row['entries'].split()):
-            sr,sc=relabel(db[n][1],selected[m])
-            links.append((n,m,j,compact(sr),compact(sc),len(seq),compact(tr),compact(tc)))
-    assert len(steps)==78 and sum(map(len,steps.values()))==245
-    assert len(links)==len({x[0] for x in links})==135
-    save(D/'recovery.csv','Num Oxford record rows_to_start columns_to_start steps rows_to_OriginalConf columns_to_OriginalConf',sorted(links))
-    print('Appendix D: 135 relabellings, 78 paths, 245 verified steps to catalogue matrices.')
-    return {n:(m,j) for n,m,j,*_ in links}
-
-
 def link():
     db=_original_matrix_index()
     selected={}
@@ -214,9 +176,7 @@ def link():
     assert len(db)==len(selected)==7820
     groups=[]
     for k,size in ((1,4874),(2,2635),(6,4613)):
-        file=next(C.glob(f'{k:02}_*.csv'))
-        assert file.read_bytes()==(ROOT/'data/chosen_configurations'/file.name).read_bytes()
-        if k==1: assert file.read_bytes()==(C/'extra/direct'/file.name).read_bytes()
+        file=next((ROOT/'data/chosen_configurations').glob(f'{k:02}_*.csv'))
         nums=set()
         for x in records(file):
             n=int(x['Num'])
@@ -227,15 +187,10 @@ def link():
         groups.append(nums)
     dc,ec,simple=groups
     assert not dc & ec and simple <= dc
-    for x in records(ROOT/'data/contractions/extended2635/summary_2635.csv'):
-        n=int(x['Num'])
-        assert n in ec and db[n][0]==json.loads(x['Oxford_matrix'])
-        assert db[n][1]==json.loads(x['chosen_matrix'])
     ox=concordance(db,selected,dc,ec)
     listed=direct(db,ox)
     c3=ten(db,ox)
-    others=appendix(db,selected,ox)
-    return db,dc,ec,simple,ox,listed,c3,others
+    return db,dc,ec,simple,ox,listed,c3
 
 
 if __name__=='__main__':

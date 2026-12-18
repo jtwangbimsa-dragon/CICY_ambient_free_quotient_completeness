@@ -1,5 +1,5 @@
-"""Full finite E2-chi screen using the stabilizer chain verifier of Appendix D.
-All finite orders, without a matrix cap. Call in a copy of checks/extra/picard.
+"""Check E2-chi at every finite order using a stabilizer chain.
+Use a copy of the repository and run from beta/checks/extra/picard.
 """
 from pathlib import Path
 import json,csv,math
@@ -41,7 +41,7 @@ def one(x):
     return dict(Num=x['Num'],stage='complete',**s)
 
 def main():
-    src=Path(__file__).resolve().parents[2]/'02_extended_class_2635.csv'
+    src=Path(__file__).resolve().parents[4]/'data/chosen_configurations/02_extended_class_2635.csv'
     rows=[]
     for r in csv.DictReader(src.open()):
         n=tuple(json.loads(r['Ambient dimensions']))
