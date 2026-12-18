@@ -66,17 +66,18 @@ The programs recompute all intersection-theoretic and
 cohomological quantities needed below.  This input file contains no saved
 E1, E2, E3 or E2-chi verdict.
 
-One point cannot be inferred from a bare integer matrix: E1 requires the
-statement that the chosen ambient divisor classes span `Pic(X)` over the
-rationals, equivalently here that the presentation is a certified favourable
-one with
+For the 7,509 chosen presentations, [the rational Picard check](code/check_uniform_picard.py)
+uses just the two matrix tables, including the graph presentations. Run
+`python3 -B code/check_uniform_picard.py` from the repository root, or use
+`python3 -B beta/replay.py --full`. For each subset of p columns, Section 4.1 tests
+ambient cohomology in degrees p + 2 for the row twists and p + 1 for the
+column twists. All 54,853 row twists and 64,408 column twists satisfy
+the two vanishings. The program also checks that all 7,509 matrices
+(J_i J_j w), with w the sum of the row classes, are nonsingular over
+the rationals. These checks apply to every smooth member.
 
-```text
-h11 = number of ambient projective factors.
-```
-
-This favourable-rank statement is therefore explicit input.  The integral
-part of E1 is then proved by the programs.  The absence of Picard torsion is a
+The integral E1 programs take rational favourability as an input
+and test integral saturation separately. The absence of Picard torsion is a
 theorem-level input for smooth standard non-product CICY threefolds, not a
 numerical inference made by the code.
 
@@ -148,9 +149,8 @@ python code/verify_configuration.py \
 ```
 
 For a matrix outside the bundled catalogue, the reader must additionally give
-`--h11`, `--favourable-certified`, and `--standard-nonproduct-cicy`, as in
-the mathematical input above.  These are mathematical hypotheses that cannot be proved from the
-integer entries of a bare matrix.  Omitting either hypothesis causes the
+`--h11`, `--favourable-certified`, and `--standard-nonproduct-cicy`, as required by
+the single-matrix programs. Omitting either hypothesis causes the
 E1-dependent conclusion to remain unresolved.
 
 ## 4. The four component programs

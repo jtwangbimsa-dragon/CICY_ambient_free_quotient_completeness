@@ -10,6 +10,21 @@ Of the 4,874 direct entries, the [prime test](checks/extra/direct/direct_test.cs
 
 ## Changes of presentation
 
+| Paper | File label | Change |
+| --- | --- | --- |
+| (α) | `alpha` | Ineffective splitting or contraction |
+| (β) | `zeta` | Surface of bidegree (2,1) |
+| (γ) | `kappa` | Graph construction |
+| (δ) | `eta` | Degree-six del Pezzo identity |
+
+The file label `gamma` denotes the diagonal curve identity. To follow
+the four changes in [changes.csv](checks/ten/changes.csv), start at state
+0 of each entry and allow `kappa` in both directions. The two presentations
+share a smooth member. For example, for 7800 the path 0 → 1 → 3 → 5 → 2
+uses `alpha`, `zeta`, the reverse of the recorded `kappa` edge 5 → 3,
+and `alpha`. This convention reaches all 13 states of 7800 and all 35
+[matrices](checks/ten/classes.csv) across the ten entries.
+
 For the direct class, the [enumeration](checks/direct) gives [counts](checks/direct/entry_counts.csv) and [paths](checks/direct/reachable.csv) for 20,001 pairs of a starting number and a reduced matrix. The table contains 14,387 distinct reduced matrices. The [surface rank test](../data/surface_rank) is independent of the path enumeration.
 
 The [4,613 entries](../data/chosen_configurations/06_mixed_chains_isomorphism_4613.csv) without repeated projective-line rows admit isomorphism recovery. Of the [other 261](checks/coverage_261.csv), 239 have no nontrivial finite free action along the chains in the paper. For the remaining 22 the paper gives coverage up to free equivariant deformation. The extended class uses the index obstruction and the [35 target matrices and their tests](checks/ten).
@@ -20,4 +35,8 @@ The first two claims in each row concern the chosen presentation. The existence 
 
 ## Verification
 
-Run the [verifier](replay.py) from the repository root as described in the [instructions](../README.md). A full run also checks the main certificate files against [their digests](core.sha256). The code works on temporary copies. Keep Python assertions enabled.
+From the repository root, `python3 -B beta/replay.py` verifies the checksums
+and the distributed tables. Adding `--full` repeats the numerical searches,
+including the [rational Picard check](../code/check_uniform_picard.py), and
+checks the main certificate files against [their digests](core.sha256).
+See the [instructions](../README.md) for dependencies. The code works on temporary copies. Keep Python assertions enabled.

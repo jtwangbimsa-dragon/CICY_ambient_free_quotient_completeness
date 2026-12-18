@@ -1,5 +1,5 @@
-9a1b41c04a474a573571bf1e0bdf072dfa96ae83ffcbf98709e09777ea0f3b79  ./README.md
-3f4f512222847e0dbd38f1ee959fc25b9e44a34b7fee3b5233b77b4d8ae89651  ./beta/README.md
+b994259b89bd48f64b636da8a2636649db9608611db22b98eb62c58509b356bd  ./README.md
+d3c2ee875c3d501354e84f93b109bca6f7e2d9a2f0d04674ed0a643c1dbce365  ./beta/README.md
 00d01e188d253a162478ab5f50d6aa5743bf196386b71ab0e4a57cf263b7ac1e  ./beta/catalogues/README.md
 4d38251e0ba447421cdd1e4c385c6666eb89b5d16e761443fe28b487a92716d7  ./beta/catalogues/direct.csv
 00bcb731291f39cd9d04d59d8c5cfb7ae56eedeb55aa46b2cbf98d6dd1c03cbc  ./beta/catalogues/extract.py
@@ -77,7 +77,7 @@ c647df6c0925b0a4163eeecb0fc4df39f838f5c2a69b9d75e393b5c74f3fcfef  ./beta/checks/
 bcaee11f4ed2fe93bd1abf9aba1cf9e14799bf8dc716a9e01b09a29b7e112d93  ./beta/core.sha256
 e6506e6a0ac20cec40a74cc449173d10593a7db3f6717a3776ee69c4ef1938cd  ./beta/entries.csv
 85a229826f1c9053bc620a20c9ae2601b199e58c503c9408dbc62e259a529766  ./beta/links.py
-4450256215fd6196422deb7a9809cb45b6ff07f62a49e61cf1b59622d6942830  ./beta/replay.py
+93db44660c418dde4817b5138dd82e32a10ec915748c188bfa11a41ef7926948  ./beta/replay.py
 d7ebd7fcb9044eae76329cf27a4378673dd02f33e814bad485e680233d7ed9af  ./beta/verify.py
 249222bb56071aa5f93d17f445b26231fd42f6c05c79d1266336fe027bfb6e5b  ./code/E1_E2/__init__.py
 85069967cc3ef709078aa1b707e08b7c8fea79add48edad411a8f37a3e346193  ./code/E1_E2/audit_e1_e2_all_7820.py
@@ -112,6 +112,7 @@ cd40cdd98e293d4c9df72d875d7e2a182d490a0288ccd9a83931cbcd4578f47a  ./code/FINITE_
 e800f59ac551e992b87c02b1c7aaddeb9ebdd9e1b03c4a907e2e45e659080cf3  ./code/FINITE_PICARD_ACTION/tests/test_release_input_is_not_a_result_ledger.py
 ac7abedc8403a23c366347a7c25f4f9336a43695a2b77ef184c066072c6f7896  ./code/check_E1_E2.py
 23a2d18e0f1e01a7b22db2636d3cc09545409174dbb81b8ca894a3a76808b0d9  ./code/check_E3.py
+8c1d009c17621faa56b49d6260002cbdb93f61e00ec6354ff85838a2f5467d51  ./code/check_uniform_picard.py
 b80e4145de9b12e9157189683994b4ab3d2925f450f42319bb65fa01293fd58c  ./code/configuration_changes/verify_surface_rank.py
 0a159029cdea0380dc0c52f9a460c42379d2da49e85464bba246b2bff5fca08f  ./code/prepare_case.py
 b51feb227961a37296424ef1e25916d4fbac80c4ba7b6c0a4859f3f54f084599  ./code/verify_configuration.py

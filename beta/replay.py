@@ -55,6 +55,7 @@ def replay(w,full):
         file = w/path
         subprocess.run([sys.executable,'-B','-u',file.name,*args],cwd=file.parent,check=True)
     if full:
+        py('code/check_uniform_picard.py')
         py('code/check_E3.py')
         py('code/check_E1_E2.py')
         py('code/FINITE_PICARD_ACTION/check_E1.py','--workers','1')
